@@ -1758,6 +1758,16 @@ function precioUnit(p, cant) {
 }
 const fmt = (n) => '$' + n.toLocaleString();
 
+// Precio tachado: si el Cyber está activo manda el Cyber; si no, el "precio anterior" cargado en el panel.
+function precioViejo(p) {
+  if (cyberOn(p)) return p.precio;
+  return (p && p.precioAnterior > p.precio) ? p.precioAnterior : 0;
+}
+function precioHTML(p) {
+  const v = precioViejo(p);
+  return v ? `<span class="price-old">${fmt(v)}</span><span class="price-new">${fmt(precioUnit(p, 1))}</span>` : fmt(p.precio);
+}
+
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -1765,7 +1775,7 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c =>
 function desdeDB(r) {
   const imgs = (r.imagenes || []).filter(Boolean);
   return { id: r.id, categoria: r.categoria, nombre: r.nombre, desc: r.descripcion || '',
-           precio: r.precio, stock: r.stock, img: imgs[0] || '', imgs };
+           precio: r.precio, precioAnterior: r.precio_anterior || 0, stock: r.stock, img: imgs[0] || '', imgs };
 }
 let catalogoListo = false;
 window.cargarCatalogo = function (filas) { catalogoListo = true; productos = filas.map(desdeDB); renderProductos(); };
@@ -1787,7 +1797,7 @@ function cardHTML(p, i) {
       </div>
       <div class="product-info">
         <div class="product-name">${esc(p.nombre)}</div>
-        <div class="product-price">${cyberOn(p) ? `<span class="price-old">${fmt(p.precio)}</span><span class="price-new">${fmt(precioUnit(p, 1))}</span>` : fmt(p.precio)}</div>
+        <div class="product-price">${precioHTML(p)}</div>
         ${getStockBadge(p.stock)}
         <button class="ver-btn">Ver producto</button>
       </div>
@@ -1827,10 +1837,9 @@ function abrirPopup(id) {
   document.getElementById("popup-regalo").style.display = p.categoria === "yerba" ? "" : "none";
   document.getElementById("popup-name").textContent = p.nombre;
   document.getElementById("popup-desc").textContent = p.desc;
-  document.getElementById("popup-price").innerHTML = cyberOn(p)
-    ? `<span class="price-old">${fmt(p.precio)}</span><span class="price-new">${fmt(precioUnit(p, 1))}</span>
-       <div class="popup-cyber-note">Precio Cyber${CYBER.cantidad.min > 0 ? ` · Llevando ${CYBER.cantidad.min} o más, ${CYBER.cantidad.extra}% extra` : ''}</div>`
-    : fmt(p.precio);
+  document.getElementById("popup-price").innerHTML = !cyberOn(p) ? precioHTML(p)
+    : `<span class="price-old">${fmt(p.precio)}</span><span class="price-new">${fmt(precioUnit(p, 1))}</span>
+       <div class="popup-cyber-note">Precio Cyber${CYBER.cantidad.min > 0 ? ` · Llevando ${CYBER.cantidad.min} o más, ${CYBER.cantidad.extra}% extra` : ''}</div>`;
   document.getElementById("popup-stock").innerHTML = getStockBadge(p.stock);
   const btn = document.getElementById("popup-add-btn");
   if (p.stock === 0) {
@@ -1886,7 +1895,7 @@ function renderCarrito() {
   cont.innerHTML = carrito.map(p => `
     <div class="cart-item">
       <div class="cart-item-name">${esc(p.nombre)}</div>
-      <div class="cart-item-price">${precioUnit(p, p.cantidad) < p.precio ? `<s>${fmt(p.precio * p.cantidad)}</s>` : ''}${fmt(precioUnit(p, p.cantidad) * p.cantidad)}</div>
+      <div class="cart-item-price">${precioViejo(p) > precioUnit(p, p.cantidad) ? `<s>${fmt(precioViejo(p) * p.cantidad)}</s>` : ''}${fmt(precioUnit(p, p.cantidad) * p.cantidad)}</div>
       <div class="qty-controls">
         <button class="qty-btn" onclick="cambiarCantidad(${p.id}, -1)">−</button>
         <span>${p.cantidad}</span>
@@ -2034,7 +2043,7 @@ setTimeout(window.usarRespaldo, 5000);
     window.usarRespaldo();
   } else {
     const { data, error } = await supabase.from('productos')
-      .select('id,categoria,nombre,descripcion,precio,stock,imagenes')
+      .select('*')
       .order('orden').order('id');
     if (error || !data) window.usarRespaldo(); else window.cargarCatalogo(data);
   }

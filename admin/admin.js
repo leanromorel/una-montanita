@@ -57,6 +57,7 @@ function mensajeError(e) {
   const m = (e?.message || '').toLowerCase();
   if (m.includes('invalid login')) return 'Correo o contraseña incorrectos.';
   if (m.includes('row-level security') || m.includes('permission')) return 'Sin permiso para hacer esto. Volvé a ingresar.';
+  if (m.includes('precio_anterior')) return 'Falta activar el precio tachado en Supabase (ver instrucciones).';
   if (m.includes('failed to fetch') || m.includes('network')) return 'Sin conexión. Revisá tu internet e intentá de nuevo.';
   return e?.message || 'Ocurrió un error inesperado.';
 }
@@ -119,7 +120,7 @@ function pintarLista() {
       <img class="thumb" src="${esc(p.imagenes?.[0] || '')}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">
       <div class="item-body">
         <div class="item-name">${esc(p.nombre)}</div>
-        <div class="item-price">${money(p.precio)}</div>
+        <div class="item-price">${p.precio_anterior > p.precio ? `<s style="color:var(--cedar);font-weight:500;margin-right:6px">${money(p.precio_anterior)}</s>` : ''}${money(p.precio)}</div>
         <div class="badges">
           <span class="badge cat">${CATEGORIAS[p.categoria] || esc(p.categoria)}</span>
           ${p.stock === 0 ? '<span class="badge out">Sin stock</span>' : ''}
@@ -148,12 +149,26 @@ function abrirEditor(p) {
   $('f-desc').value = p?.descripcion || '';
   $('f-precio').value = p?.precio ?? '';
   $('f-stock').value = p?.stock ?? 99;
+  $('f-tachar').checked = !!p?.precio_anterior;
+  $('f-anterior').value = p?.precio_anterior ?? '';
+  pintarAnterior();
   $('delete-btn').hidden = !p;
   pintarFotos();
   $('sheet').hidden = false;
   $('sheet').scrollTop = 0;
   document.body.style.overflow = 'hidden';
 }
+
+/* precio anterior tachado */
+function pintarAnterior() {
+  const on = $('f-tachar').checked;
+  $('f-anterior-wrap').hidden = !on;
+  const viejo = parseInt($('f-anterior').value, 10), nuevo = parseInt($('f-precio').value, 10);
+  $('f-anterior-prev').innerHTML = on && viejo > 0 && nuevo >= 0
+    ? `<s>${money(viejo)}</s><b>${money(nuevo)}</b>` : '';
+}
+['f-tachar', 'f-anterior', 'f-precio'].forEach((id) => $(id).addEventListener('input', pintarAnterior));
+$('f-tachar').addEventListener('change', () => { pintarAnterior(); if ($('f-tachar').checked) $('f-anterior').focus(); });
 
 function cerrarEditor() {
   estado.fotos.forEach((f) => f.preview && URL.revokeObjectURL(f.preview));
@@ -241,6 +256,12 @@ $('form').addEventListener('submit', async (e) => {
   if (!nombre) return aviso('Falta el nombre.', 'err');
   if (!Number.isFinite(precio) || precio < 0) return aviso('Revisá el precio.', 'err');
   if (!Number.isFinite(stock) || stock < 0) return aviso('Revisá el stock.', 'err');
+  let precio_anterior = null;
+  if ($('f-tachar').checked) {
+    precio_anterior = parseInt($('f-anterior').value, 10);
+    if (!Number.isFinite(precio_anterior) || precio_anterior <= precio)
+      return aviso('El precio anterior tiene que ser mayor que el precio actual.', 'err');
+  }
   if (!estado.fotos.length && !(await confirmar({
     titulo: 'Sin fotos', texto: 'Este producto no tiene ninguna foto. ¿Guardar igual?', si: 'Guardar igual' }))) return;
 
@@ -255,7 +276,7 @@ $('form').addEventListener('submit', async (e) => {
     }
     const fila = {
       nombre, categoria: $('f-categoria').value, descripcion: $('f-desc').value.trim(),
-      precio, stock, imagenes: urls,
+      precio, precio_anterior, stock, imagenes: urls,
     };
     const previo = estado.editando;
     const { error } = previo

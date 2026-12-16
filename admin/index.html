@@ -42,6 +42,12 @@ button,input,select,textarea{font:inherit;color:inherit;}
 .input:focus,.select:focus,.textarea:focus{border-color:var(--cypress);}
 .textarea{min-height:110px;resize:vertical;line-height:1.5;}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;cursor:pointer;margin-bottom:0;}
+.check input{width:22px;height:22px;accent-color:var(--cypress);flex:none;}
+.oferta{background:#fff;border:1.5px solid var(--aloe);border-radius:12px;padding:14px;}
+.oferta .field{margin:12px 0 0;}
+.old-preview{font-size:13px;color:var(--olive);margin-top:8px;}
+.old-preview s{color:var(--cedar);margin-right:6px;}
 
 /* ── Botones ── */
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;
@@ -196,6 +202,15 @@ button,input,select,textarea{font:inherit;color:inherit;}
       </div>
     </div>
     <div class="field" style="margin-top:-4px"><div class="hint">Stock 0 = aparece como "Sin stock". Para algo que siempre hay, poné 99.</div></div>
+    <div class="field oferta">
+      <label class="check" for="f-tachar"><input type="checkbox" id="f-tachar"> Mostrar precio anterior tachado</label>
+      <div class="field" id="f-anterior-wrap" hidden>
+        <label for="f-anterior">Precio anterior ($)</label>
+        <input class="input" id="f-anterior" type="number" inputmode="numeric" min="0" step="1">
+        <div class="hint">Tiene que ser mayor que el precio actual. En la web se ve así:</div>
+        <div class="old-preview" id="f-anterior-prev"></div>
+      </div>
+    </div>
     <div class="field">
       <label>Fotos</label>
       <div class="photos" id="photos"></div>
