@@ -1308,6 +1308,68 @@ header{background:#0F1F17}
 .capa-1 .product-card{background:#DDE0D1}
 .capa .products,.capa .mates-track{padding-bottom:56px}
 footer{background:#0F1F17}
+
+/* ===== Oscuro suave ===== */
+:root{--fluo:#D2EB4F}
+.cart-btn{background:var(--fluo);color:#0F1F17}
+.cart-count{background:#0F1F17;color:var(--fluo)}
+.hero-badge{border-color:var(--fluo);color:var(--fluo)}
+.hero h1{text-shadow:0 0 38px rgba(210,235,79,.28)}
+.stat-num{color:var(--fluo)}
+.banner-animado{color:var(--fluo)}
+.capa-1 .ver-btn{background:#0F1F17;color:var(--fluo)}
+.capa-2 .ver-btn,.capa-3 .ver-btn,.capa-4 .ver-btn{background:#0F1F17;color:var(--fluo)}
+.product-price{color:#0F1F17}
+.divisor-linea{height:2px}
+.capa-2 .section-header h2,.capa-4 .section-header h2{color:var(--fluo)}
+.regalo-banner{background:#0F1F17;color:var(--fluo);border-color:#0F1F17}
+.paso-num{background:#0F1F17;color:var(--fluo)}
+footer span{color:var(--fluo)}
+
+body{background:#0F1F17;color:#E6E8DC}
+.hero{background:radial-gradient(ellipse 60% 70% at 0% 55%,rgba(210,235,79,.38),transparent 70%),radial-gradient(ellipse 60% 70% at 100% 55%,rgba(210,235,79,.38),transparent 70%),#0F1F17}
+.hero h1{color:#E6E8DC;text-shadow:0 0 40px rgba(210,235,79,.35)}
+.stats-strip{background:#1E3A2E}
+.capa-1{background:radial-gradient(ellipse 45% 18% at 0% 30%,rgba(210,235,79,.22),transparent 70%),radial-gradient(ellipse 45% 18% at 100% 70%,rgba(210,235,79,.22),transparent 70%),#0F1F17}
+.capa-2{background:radial-gradient(ellipse 50% 40% at 100% 50%,rgba(210,235,79,.2),transparent 70%),#1E3A2E}
+.capa-3{background:radial-gradient(ellipse 50% 40% at 0% 50%,rgba(210,235,79,.18),transparent 70%),#0F1F17}
+.capa-4{background:#1E3A2E}
+.section-header h2,.capa-1 .section-header h2,.capa-3 .section-header h2{color:#E6E8DC}
+.capa-2 .section-header h2,.capa-4 .section-header h2{color:#D2EB4F}
+.section-header p,.capa-1 .section-header p,.capa-3 .section-header p,.capa-2 .section-header p{color:#C7CBB8}
+.divisor-linea,.capa-1 .divisor-linea,.capa-3 .divisor-linea{background:rgba(210,235,79,.45)}
+.product-card,.capa-1 .product-card,.capa-2 .product-card,.capa-3 .product-card{background:rgba(30,58,46,.85);border:1px solid rgba(210,235,79,.28);box-shadow:0 0 22px rgba(210,235,79,.07)}
+.product-name{color:#E6E8DC}
+.product-price{color:#D2EB4F}
+.capa-1 .ver-btn,.capa-2 .ver-btn,.capa-3 .ver-btn,.capa-4 .ver-btn,.ver-btn{background:#D2EB4F;color:#0F1F17;font-weight:700}
+.regalo-banner{background:transparent;border:1px solid #D2EB4F;color:#D2EB4F}
+.como-comprar{background:#0F1F17}
+.como-comprar h2{color:#E6E8DC}
+.como-comprar .subtitulo{color:#C7CBB8}
+.paso{background:#1E3A2E;border:1px solid rgba(210,235,79,.25)}
+.paso-titulo{color:#E6E8DC}.paso-desc{color:#C7CBB8}
+.paso-num{background:#D2EB4F;color:#0F1F17}
+
+.hero-badge{border-color:rgba(199,203,184,.7);color:#E6E8DC}
+.hero h1{text-shadow:none}
+.stat-num{color:#E6E8DC}
+.banner-animado{color:#C7CBB8}
+.capa-2 .section-header h2,.capa-4 .section-header h2{color:#E6E8DC}
+.divisor-linea,.capa-1 .divisor-linea,.capa-3 .divisor-linea{background:rgba(199,203,184,.35)}
+.product-card,.capa-1 .product-card,.capa-2 .product-card,.capa-3 .product-card{border:1px solid rgba(199,203,184,.18);box-shadow:none}
+.product-price{color:#E6E8DC}
+.capa-1 .ver-btn,.capa-2 .ver-btn,.capa-3 .ver-btn,.capa-4 .ver-btn,.ver-btn{background:#C7CBB8;color:#0F1F17}
+.regalo-banner{border-color:rgba(199,203,184,.6);color:#E6E8DC}
+.paso{border:1px solid rgba(199,203,184,.18)}
+.paso-num{background:#C7CBB8;color:#0F1F17}
+footer span{color:#C7CBB8}
+/* fluo solo en: carrito y resplandor de fondo */
+
+/* Gorro de Navidad en la última "a" (para sacarlo: borrá este bloque y el <span class="gorro">) */
+.hero h1 .gorro{position:relative;display:inline-block}
+.hero h1 .gorro::after{content:"";position:absolute;width:.7em;height:.63em;left:-.02em;top:-.07em;
+  background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 90'><path d='M14 68 C16 34 40 8 72 14 C66 22 66 34 82 66 Z' fill='%23C62828'/><path d='M14 68 C16 34 40 8 72 14 C66 22 66 34 82 66 Z' fill='url(%23g)' opacity='.0'/><rect x='6' y='62' width='84' height='20' rx='10' fill='%23F4F1E8'/><circle cx='76' cy='14' r='10' fill='%23F4F1E8'/></svg>") no-repeat center/contain;
+  transform:rotate(17deg);transform-origin:30% 85%;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.25));pointer-events:none}
 </style>
 </head>
 <body>
@@ -1337,7 +1399,7 @@ footer{background:#0F1F17}
 
 <div class="hero">
   <img class="hero-logo" src="./logo.png" alt="Logo" onerror="this.style.display='none'">
-  <h1>Una Montañita</h1>
+  <h1>Una Montañit<span class="gorro">a</span></h1>
   <p>"El sabor que nace de la montaña"</p>
   <div class="hero-badge">🚩 Envíos disponibles · Regalo incluido 🎁</div>
 </div>
@@ -2047,6 +2109,48 @@ setTimeout(window.usarRespaldo, 5000);
       .order('orden').order('id');
     if (error || !data) window.usarRespaldo(); else window.cargarCatalogo(data);
   }
+</script>
+<!-- ===== NIEVE NAVIDEÑA (para sacarla: borrá este bloque entero) ===== -->
+<canvas id="nieve" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90"></canvas>
+<script>
+(function(){
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var c = document.getElementById('nieve'), x = c.getContext('2d');
+  var W, H, dpr = Math.min(window.devicePixelRatio || 1, 2), copos = [], t = 0, run = true;
+  function medir(){
+    W = innerWidth; H = innerHeight;
+    c.width = W * dpr; c.height = H * dpr;
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(90, Math.max(40, W / 11)));
+    while (copos.length < n) copos.push(nuevo(true));
+    copos.length = n;
+  }
+  function nuevo(inicial){
+    var z = Math.random();               // profundidad: 0 lejos, 1 cerca
+    return { x: Math.random() * W, y: inicial ? Math.random() * H : -10,
+             r: 1 + z * 2.6, v: 0.35 + z * 1.1, a: 0.45 + z * 0.5,
+             f: Math.random() * 6.28, s: 0.4 + Math.random() * 0.9 };
+  }
+  function dibujar(){
+    if (!run) return;
+    x.clearRect(0, 0, W, H); t += 0.012;
+    for (var i = 0; i < copos.length; i++){
+      var p = copos[i];
+      p.y += p.v; p.x += Math.sin(t * p.s + p.f) * 0.5 + 0.12;
+      if (p.y > H + 10 || p.x > W + 10){ copos[i] = nuevo(false); copos[i].x = Math.random() * W; continue; }
+      x.beginPath(); x.arc(p.x, p.y, p.r, 0, 6.2832);
+      x.fillStyle = 'rgba(255,255,255,' + p.a + ')';
+      x.shadowColor = 'rgba(15,31,23,.35)'; x.shadowBlur = 3;
+      x.fill();
+    }
+    requestAnimationFrame(dibujar);
+  }
+  document.addEventListener('visibilitychange', function(){
+    run = !document.hidden; if (run) requestAnimationFrame(dibujar);
+  });
+  addEventListener('resize', medir);
+  medir(); requestAnimationFrame(dibujar);
+})();
 </script>
 </body>
 </html>
